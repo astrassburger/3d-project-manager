@@ -10,33 +10,157 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthenticatedWorkspaceRouteRouteImport } from './routes/_authenticated/_workspace/route'
+import { Route as AuthenticatedWorkspaceFilamentosRouteImport } from './routes/_authenticated/_workspace/filamentos'
+import { Route as AuthenticatedWorkspaceFinanceiroRouteImport } from './routes/_authenticated/_workspace/financeiro'
+import { Route as AuthenticatedWorkspaceImpressorasRouteImport } from './routes/_authenticated/_workspace/impressoras'
+import { Route as AuthenticatedWorkspacePedidosRouteImport } from './routes/_authenticated/_workspace/pedidos'
+import { Route as AuthenticatedWorkspacePrecificacaoRouteImport } from './routes/_authenticated/_workspace/precificacao'
+import { Route as AuthenticatedWorkspaceProducaoRouteImport } from './routes/_authenticated/_workspace/producao'
+import { Route as AuthenticatedWorkspaceProdutosRouteImport } from './routes/_authenticated/_workspace/produtos'
+import { Route as AuthenticatedWorkspaceRelatoriosRouteImport } from './routes/_authenticated/_workspace/relatorios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedWorkspaceRouteRoute =
+  AuthenticatedWorkspaceRouteRouteImport.update({
+    id: '/_workspace',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceFilamentosRoute =
+  AuthenticatedWorkspaceFilamentosRouteImport.update({
+    id: '/filamentos',
+    path: '/filamentos',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceFinanceiroRoute =
+  AuthenticatedWorkspaceFinanceiroRouteImport.update({
+    id: '/financeiro',
+    path: '/financeiro',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceImpressorasRoute =
+  AuthenticatedWorkspaceImpressorasRouteImport.update({
+    id: '/impressoras',
+    path: '/impressoras',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspacePedidosRoute =
+  AuthenticatedWorkspacePedidosRouteImport.update({
+    id: '/pedidos',
+    path: '/pedidos',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspacePrecificacaoRoute =
+  AuthenticatedWorkspacePrecificacaoRouteImport.update({
+    id: '/precificacao',
+    path: '/precificacao',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceProducaoRoute =
+  AuthenticatedWorkspaceProducaoRouteImport.update({
+    id: '/producao',
+    path: '/producao',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceProdutosRoute =
+  AuthenticatedWorkspaceProdutosRouteImport.update({
+    id: '/produtos',
+    path: '/produtos',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
+const AuthenticatedWorkspaceRelatoriosRoute =
+  AuthenticatedWorkspaceRelatoriosRouteImport.update({
+    id: '/relatorios',
+    path: '/relatorios',
+    getParentRoute: () => AuthenticatedWorkspaceRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/filamentos': typeof AuthenticatedWorkspaceFilamentosRoute
+  '/financeiro': typeof AuthenticatedWorkspaceFinanceiroRoute
+  '/impressoras': typeof AuthenticatedWorkspaceImpressorasRoute
+  '/pedidos': typeof AuthenticatedWorkspacePedidosRoute
+  '/precificacao': typeof AuthenticatedWorkspacePrecificacaoRoute
+  '/producao': typeof AuthenticatedWorkspaceProducaoRoute
+  '/produtos': typeof AuthenticatedWorkspaceProdutosRoute
+  '/relatorios': typeof AuthenticatedWorkspaceRelatoriosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/filamentos': typeof AuthenticatedWorkspaceFilamentosRoute
+  '/financeiro': typeof AuthenticatedWorkspaceFinanceiroRoute
+  '/impressoras': typeof AuthenticatedWorkspaceImpressorasRoute
+  '/pedidos': typeof AuthenticatedWorkspacePedidosRoute
+  '/precificacao': typeof AuthenticatedWorkspacePrecificacaoRoute
+  '/producao': typeof AuthenticatedWorkspaceProducaoRoute
+  '/produtos': typeof AuthenticatedWorkspaceProdutosRoute
+  '/relatorios': typeof AuthenticatedWorkspaceRelatoriosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/_workspace': typeof AuthenticatedWorkspaceRouteRouteWithChildren
+  '/_authenticated/_workspace/filamentos': typeof AuthenticatedWorkspaceFilamentosRoute
+  '/_authenticated/_workspace/financeiro': typeof AuthenticatedWorkspaceFinanceiroRoute
+  '/_authenticated/_workspace/impressoras': typeof AuthenticatedWorkspaceImpressorasRoute
+  '/_authenticated/_workspace/pedidos': typeof AuthenticatedWorkspacePedidosRoute
+  '/_authenticated/_workspace/precificacao': typeof AuthenticatedWorkspacePrecificacaoRoute
+  '/_authenticated/_workspace/producao': typeof AuthenticatedWorkspaceProducaoRoute
+  '/_authenticated/_workspace/produtos': typeof AuthenticatedWorkspaceProdutosRoute
+  '/_authenticated/_workspace/relatorios': typeof AuthenticatedWorkspaceRelatoriosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/filamentos'
+    | '/financeiro'
+    | '/impressoras'
+    | '/pedidos'
+    | '/precificacao'
+    | '/producao'
+    | '/produtos'
+    | '/relatorios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/filamentos'
+    | '/financeiro'
+    | '/impressoras'
+    | '/pedidos'
+    | '/precificacao'
+    | '/producao'
+    | '/produtos'
+    | '/relatorios'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/_workspace'
+    | '/_authenticated/_workspace/filamentos'
+    | '/_authenticated/_workspace/financeiro'
+    | '/_authenticated/_workspace/impressoras'
+    | '/_authenticated/_workspace/pedidos'
+    | '/_authenticated/_workspace/precificacao'
+    | '/_authenticated/_workspace/producao'
+    | '/_authenticated/_workspace/produtos'
+    | '/_authenticated/_workspace/relatorios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +172,127 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_workspace': {
+      id: '/_authenticated/_workspace'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedWorkspaceRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_workspace/filamentos': {
+      id: '/_authenticated/_workspace/filamentos'
+      path: '/filamentos'
+      fullPath: '/filamentos'
+      preLoaderRoute: typeof AuthenticatedWorkspaceFilamentosRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/financeiro': {
+      id: '/_authenticated/_workspace/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof AuthenticatedWorkspaceFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/impressoras': {
+      id: '/_authenticated/_workspace/impressoras'
+      path: '/impressoras'
+      fullPath: '/impressoras'
+      preLoaderRoute: typeof AuthenticatedWorkspaceImpressorasRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/pedidos': {
+      id: '/_authenticated/_workspace/pedidos'
+      path: '/pedidos'
+      fullPath: '/pedidos'
+      preLoaderRoute: typeof AuthenticatedWorkspacePedidosRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/precificacao': {
+      id: '/_authenticated/_workspace/precificacao'
+      path: '/precificacao'
+      fullPath: '/precificacao'
+      preLoaderRoute: typeof AuthenticatedWorkspacePrecificacaoRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/producao': {
+      id: '/_authenticated/_workspace/producao'
+      path: '/producao'
+      fullPath: '/producao'
+      preLoaderRoute: typeof AuthenticatedWorkspaceProducaoRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/produtos': {
+      id: '/_authenticated/_workspace/produtos'
+      path: '/produtos'
+      fullPath: '/produtos'
+      preLoaderRoute: typeof AuthenticatedWorkspaceProdutosRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
+    '/_authenticated/_workspace/relatorios': {
+      id: '/_authenticated/_workspace/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof AuthenticatedWorkspaceRelatoriosRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRouteRoute
+    }
   }
 }
 
+interface AuthenticatedWorkspaceRouteRouteChildren {
+  AuthenticatedWorkspaceFilamentosRoute: typeof AuthenticatedWorkspaceFilamentosRoute
+  AuthenticatedWorkspaceFinanceiroRoute: typeof AuthenticatedWorkspaceFinanceiroRoute
+  AuthenticatedWorkspaceImpressorasRoute: typeof AuthenticatedWorkspaceImpressorasRoute
+  AuthenticatedWorkspacePedidosRoute: typeof AuthenticatedWorkspacePedidosRoute
+  AuthenticatedWorkspacePrecificacaoRoute: typeof AuthenticatedWorkspacePrecificacaoRoute
+  AuthenticatedWorkspaceProducaoRoute: typeof AuthenticatedWorkspaceProducaoRoute
+  AuthenticatedWorkspaceProdutosRoute: typeof AuthenticatedWorkspaceProdutosRoute
+  AuthenticatedWorkspaceRelatoriosRoute: typeof AuthenticatedWorkspaceRelatoriosRoute
+}
+
+const AuthenticatedWorkspaceRouteRouteChildren: AuthenticatedWorkspaceRouteRouteChildren =
+  {
+    AuthenticatedWorkspaceFilamentosRoute:
+      AuthenticatedWorkspaceFilamentosRoute,
+    AuthenticatedWorkspaceFinanceiroRoute:
+      AuthenticatedWorkspaceFinanceiroRoute,
+    AuthenticatedWorkspaceImpressorasRoute:
+      AuthenticatedWorkspaceImpressorasRoute,
+    AuthenticatedWorkspacePedidosRoute: AuthenticatedWorkspacePedidosRoute,
+    AuthenticatedWorkspacePrecificacaoRoute:
+      AuthenticatedWorkspacePrecificacaoRoute,
+    AuthenticatedWorkspaceProducaoRoute: AuthenticatedWorkspaceProducaoRoute,
+    AuthenticatedWorkspaceProdutosRoute: AuthenticatedWorkspaceProdutosRoute,
+    AuthenticatedWorkspaceRelatoriosRoute:
+      AuthenticatedWorkspaceRelatoriosRoute,
+  }
+
+const AuthenticatedWorkspaceRouteRouteWithChildren =
+  AuthenticatedWorkspaceRouteRoute._addFileChildren(
+    AuthenticatedWorkspaceRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedWorkspaceRouteRoute: typeof AuthenticatedWorkspaceRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedWorkspaceRouteRoute:
+    AuthenticatedWorkspaceRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
