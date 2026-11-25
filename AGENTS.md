@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Multi-tenant: every private table carries `organization_id` and RLS uses `is_org_member` / `has_org_role` security-definer helpers; membership changes only via security-definer RPCs (prevents self role escalation).
+- Data access lives in `src/services/*`; routes/components never call the database client directly (keeps UI separate from data/business rules).
+- Signed-in app pages live under `src/routes/_authenticated/_workspace/` whose `beforeLoad` resolves the active organization; read it with `useWorkspace()`.
+- Module list/nav is defined once in `src/config/navigation.ts`.
+- Regional formatting (BRL, DD/MM/AAAA, 24h, America/Sao_Paulo, g/kg) goes through `src/lib/format.ts`.
+- Org logos are in the private `org-logos` bucket at `{orgId}/...`, shown via signed URLs (public buckets are blocked in this workspace).
