@@ -24,10 +24,10 @@ export const Route = createFileRoute("/_authenticated/_workspace/configuracoes")
   component: SettingsPage,
 });
 
-type Draft = Record<string, string>;
+type Draft = Partial<Record<keyof OrganizationSettings, string>>;
 const toDraft = (s: OrganizationSettings | null): Draft => {
   const d: Draft = {};
-  if (s) for (const [k, v] of Object.entries(s)) d[k] = v == null ? "" : String(v);
+  if (s) for (const [k, v] of Object.entries(s)) d[k as keyof OrganizationSettings] = v == null ? "" : String(v);
   return d;
 };
 const num = (v: string | undefined) => (v && v.trim() !== "" ? Number(v.replace(",", ".")) : null);
@@ -49,7 +49,7 @@ function SettingsPage() {
   useEffect(() => { setD(toDraft(data)); }, [data]);
   useEffect(() => { void getLogoUrl(data?.logo_path ?? null).then(setLogoUrl); }, [data?.logo_path]);
 
-  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setD((p) => ({ ...p, [k]: e.target.value }));
+  const set = (k: keyof OrganizationSettings) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setD((p) => ({ ...p, [k]: e.target.value }));
   const run = async (key: string, fn: () => Promise<void>, ok: string) => {
     setSaving(key);
     try { await fn(); await qc.invalidateQueries({ queryKey: ["org-settings", orgId] }); toast.success(ok); }
@@ -57,10 +57,10 @@ function SettingsPage() {
     finally { setSaving(null); }
   };
 
-  const saveCompany = () => {
-    if (orgName.trim().length < 2) return toast.error("Informe o nome da empresa.");
-    if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return toast.error("E-mail inválido.");
-    if (d.cnpj && d.cnpj.replace(/\D/g, "").length !== 14) return toast.error("CNPJ deve ter 14 dígitos.");
+  const saveCompany = (): Promise<void> | void => {
+    if (orgName.trim().length < 2) return void toast.error("Informe o nome da empresa.");
+    if (d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return void toast.error("E-mail inválido.");
+    if (d.cnpj && d.cnpj.replace(/\D/g, "").length !== 14) return void toast.error("CNPJ deve ter 14 dígitos.");
     return run("company", async () => {
       await updateOrganizationName(orgId, orgName.trim());
       await updateOrganizationSettings(orgId, { trade_name: txt(d.trade_name), email: txt(d.email), phone: txt(d.phone), cnpj: txt(d.cnpj), address: txt(d.address) });
@@ -69,17 +69,17 @@ function SettingsPage() {
   };
 
   const params = ["energy_rate_kwh", "service_pct", "profit_margin_pct", "loss_pct", "maintenance_reserve_pct", "depreciation_months", "depreciation_hours"] as const;
-  const saveParams = () => {
-    for (const p of params) { const n = num(d[p]); if (n !== null && (Number.isNaN(n) || n < 0)) return toast.error("Use apenas números positivos."); }
+  const saveParams = (): Promise<void> | void => {
+    for (const p of params) { const n = num(d[p]); if (n !== null && (Number.isNaN(n) || n < 0)) return void toast.error("Use apenas números positivos."); }
     return run("params", () => updateOrganizationSettings(orgId, {
       energy_rate_kwh: num(d.energy_rate_kwh), service_pct: num(d.service_pct), profit_margin_pct: num(d.profit_margin_pct), loss_pct: num(d.loss_pct), maintenance_reserve_pct: num(d.maintenance_reserve_pct),
       depreciation_method: d.depreciation_method || "linear", depreciation_months: num(d.depreciation_months), depreciation_hours: num(d.depreciation_hours),
     }), "Parâmetros salvos.");
   };
 
-  const onLogo = async (file: File | undefined) => {
+  const onLogo = async (file: File | undefined): Promise<void> => {
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) return toast.error("O logotipo deve ter no máximo 2 MB.");
+    if (file.size > 2 * 1024 * 1024) return void toast.error("O logotipo deve ter no máximo 2 MB.");
     await run("logo", async () => {
       const path = await uploadOrganizationLogo(orgId, file);
       const old = data?.logo_path;
@@ -88,7 +88,7 @@ function SettingsPage() {
     }, "Logotipo atualizado.");
   };
 
-  const field = (k: string, label: string, props: React.ComponentProps<typeof Input> = {}) => (
+  const field = (k: keyof OrganizationSettings, label: string, props: React.ComponentProps<typeof Input> = {}) => (
     <div className="space-y-1.5">
       <Label htmlFor={k}>{label}</Label>
       <Input id={k} value={d[k] ?? ""} onChange={set(k)} disabled={!canEdit} {...props} />
@@ -166,7 +166,7 @@ function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="conta" className="mt-4">
-          <SectionCard title="Minha conta" description={user.email ?? undefined}>
+          <SectionCard title="Minha conta" description={user.email ?? ""}>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-1.5"><Label htmlFor="full_name">Nome completo</Label><Input id="full_name" value={fullName} onChange={(e) => setFullName(e.target.value)} /></div>
               <div className="space-y-1.5"><Label>Papel na empresa</Label><Input value={ROLE_LABELS[active.role]} disabled /></div>

@@ -34,12 +34,12 @@ function AuthPage() {
     void supabase.auth.getUser().then(({ data }) => { if (data.user) navigate({ to: "/dashboard", replace: true }); });
   }, [navigate]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
     setNotice(null);
-    if (!/^\S+@\S+\.\S+$/.test(email)) return toast.error("Informe um e-mail válido.");
-    if (mode !== "forgot" && password.length < 8) return toast.error("A senha deve ter pelo menos 8 caracteres.");
-    if (mode === "signup" && name.trim().length < 2) return toast.error("Informe seu nome.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return void toast.error("Informe um e-mail válido.");
+    if (mode !== "forgot" && password.length < 8) return void toast.error("A senha deve ter pelo menos 8 caracteres.");
+    if (mode === "signup" && name.trim().length < 2) return void toast.error("Informe seu nome.");
     setLoading(true);
     try {
       if (mode === "signin") {
@@ -63,9 +63,9 @@ function AuthPage() {
     }
   };
 
-  const google = async () => {
+  const google = async (): Promise<void> => {
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
-    if (result.error) return toast.error(friendlyError(result.error));
+    if (result.error) return void toast.error(friendlyError(result.error));
     if (result.redirected) return;
     navigate({ to: "/dashboard", replace: true });
   };
