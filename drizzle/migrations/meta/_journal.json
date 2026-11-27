@@ -8,6 +8,20 @@
       "when": 1795562172778,
       "tag": "0000_foundation_multitenant",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795782477796,
+      "tag": "0001_stage2_filaments_printers",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795782494325,
+      "tag": "0002_item_images_policies",
+      "breakpoints": true
     }
   ]
 }
