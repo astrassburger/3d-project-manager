@@ -40,20 +40,22 @@ export function validateDepreciation(i: DepreciationInput): string | null {
 
 /** Depreciação por hora = (aquisição − residual) / vida útil (h). */
 export function depreciationPerHour(i: DepreciationInput): number | null {
-  if (validateDepreciation(i)) return null;
-  return (i.acquisitionValue! - i.residualValue!) / i.lifetimeHours!;
+  if (validateDepreciation(i) || i.acquisitionValue == null || i.residualValue == null || i.lifetimeHours == null) return null;
+  return (i.acquisitionValue - i.residualValue) / i.lifetimeHours;
 }
 
 export function depreciationTotal(i: DepreciationInput): number | null {
-  if (validateDepreciation(i)) return null;
-  return i.acquisitionValue! - i.residualValue!;
+  if (validateDepreciation(i) || i.acquisitionValue == null || i.residualValue == null || i.lifetimeHours == null) return null;
+  return i.acquisitionValue - i.residualValue;
 }
 
 /** Depreciação acumulada, limitada ao total depreciável. */
 export function accumulatedDepreciation(i: DepreciationInput, hours: number): number | null {
   const perHour = depreciationPerHour(i);
   if (perHour == null) return null;
-  return Math.min(perHour * Math.max(0, hours), depreciationTotal(i)!);
+  const total = depreciationTotal(i);
+  if (total == null) return null;
+  return Math.min(perHour * Math.max(0, hours), total);
 }
 
 /** Custo energético por hora = consumo médio (kWh/h) × tarifa (R$/kWh). Potência nominal NÃO entra no cálculo. */

@@ -1,0 +1,30 @@
+import { useState, type ReactNode } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import { LoadingButton } from "./LoadingButton";
+import { operationError } from "@/services/operations";
+import { Download } from "lucide-react";
+
+export type Draft=Record<string,string>;
+export type Field={key:string;label:string;type?:string;required?:boolean;min?:number;max?:number;step?:string;options?:{value:string;label:string}[];disabled?:boolean};
+export const n=(d:Draft,k:string)=>Number((d[k]??"").replace(",","."));
+export const nullableNumber=(d:Draft,k:string)=>d[k]?.trim()?n(d,k):null;
+export const text=(d:Draft,k:string)=>d[k]?.trim()||null;
+export const initialDraft=(row:object):Draft=>Object.fromEntries(Object.entries(row).map(([k,v])=>[k,v==null?"":String(v)]));
+export function localToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+export function RecordForm({title,fields,initial={},onSave,onClose,children,onFile}:{title:string;fields:Field[];initial?:Draft;onSave:(d:Draft,file:File|null)=>Promise<void>;onClose:()=>void;children?:(d:Draft)=>ReactNode;onFile?:boolean}){
+  const [d,setD]=useState<Draft>(initial);const [file,setFile]=useState<File|null>(null);const [error,setError]=useState("");
+  const mutation=useMutation({mutationFn:()=>onSave(d,file),onSuccess:()=>{toast.success("Registro salvo.");onClose();},onError:(e)=>setError(e instanceof Error && e.message.startsWith("Validação:")?e.message.replace("Validação:",""):operationError(e))});
+  return <Dialog open onOpenChange={v=>{if(!v&&!mutation.isPending)onClose();}}><DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto"><DialogHeader><DialogTitle>{title}</DialogTitle><DialogDescription>Dados do registro</DialogDescription></DialogHeader><form onSubmit={e=>{e.preventDefault();setError("");mutation.mutate();}} className="space-y-5"><div className="grid gap-4 sm:grid-cols-2">{fields.map(f=><div key={f.key} className={f.type==="textarea"?"space-y-2 sm:col-span-2":"space-y-2"}><Label htmlFor={`f-${f.key}`}>{f.label}{f.required?" *":""}</Label>{f.options?<Select value={d[f.key]||"__none"} onValueChange={v=>setD(p=>({...p,[f.key]:v==="__none"?"":v}))} required={f.required}><SelectTrigger id={`f-${f.key}`}><SelectValue /></SelectTrigger><SelectContent>{!f.required&&<SelectItem value="__none">Não informado</SelectItem>}{f.options.map(o=><SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select>:f.type==="textarea"?<Textarea id={`f-${f.key}`} value={d[f.key]??""} onChange={e=>setD(p=>({...p,[f.key]:e.target.value}))} required={f.required}/>:<Input id={`f-${f.key}`} type={f.type??"text"} value={d[f.key]??""} onChange={e=>setD(p=>({...p,[f.key]:e.target.value}))} required={f.required} min={f.min} max={f.max} step={f.step??"any"} disabled={f.disabled}/> }</div>)}</div>{onFile&&<div className="space-y-2"><Label htmlFor="item-image">Imagem (até 5 MB)</Label><Input id="item-image" type="file" accept="image/*" onChange={e=>setFile(e.target.files?.[0]??null)}/></div>}{children?.(d)}{error&&<p role="alert" className="text-sm text-destructive">{error}</p>}<div className="flex justify-end gap-2"><Button type="button" variant="outline" onClick={onClose} disabled={mutation.isPending}>Cancelar</Button><LoadingButton loading={mutation.isPending} type="submit">Salvar</LoadingButton></div></form></DialogContent></Dialog>;
+}
+export function Stats({items}:{items:{label:string;value:ReactNode}[]}){return <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{items.map(i=><div key={i.label} className="rounded-lg border bg-card p-4"><p className="text-xs text-muted-foreground">{i.label}</p><p className="mt-2 break-words text-xl font-semibold">{i.value}</p></div>)}</div>;}
+export function DataTable({headers,rows,empty="Nenhum registro encontrado."}:{headers:string[];rows:ReactNode[][];empty?:string}){return <div className="overflow-x-auto rounded-lg border"><table className="w-full text-left text-sm"><thead className="bg-muted"><tr>{headers.map(h=><th key={h} className="whitespace-nowrap px-4 py-3 font-medium text-muted-foreground">{h}</th>)}</tr></thead><tbody>{rows.length?rows.map((r,i)=><tr key={i} className="border-t hover:bg-muted/30">{r.map((c,j)=><td key={j} className="px-4 py-3">{c}</td>)}</tr>):<tr><td colSpan={headers.length} className="p-8 text-center text-muted-foreground">{empty}</td></tr>}</tbody></table></div>;}
+export function Filter({label,value,onChange,options}:{label:string;value:string;onChange:(v:string)=>void;options:{value:string;label:string}[]}){return <Select value={value||"all"} onValueChange={v=>onChange(v==="all"?"":v)}><SelectTrigger className="w-full sm:w-44" aria-label={label}><SelectValue placeholder={label}/></SelectTrigger><SelectContent><SelectItem value="all">{label}</SelectItem>{options.map(o=><SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select>;}
+export function ExportCSV({name,headers,rows}:{name:string;headers:string[];rows:(string|number|null)[][]}){return <Button variant="outline" onClick={()=>{const cell=(v:string|number|null)=>`"${String(v??"").replaceAll('"','""')}"`;const csv="\ufeff"+[headers,...rows].map(r=>r.map(cell).join(";")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=`${name}.csv`;a.click();URL.revokeObjectURL(url);}}><Download/>Exportar</Button>;}
+export function validation(message:string):never{throw new Error(`Validação: ${message}`);}

@@ -23,6 +23,7 @@ export type Database = {
           organization_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           name: string
           organization_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           brand_reference?: string | null
@@ -114,6 +116,7 @@ export type Database = {
           total_price: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -189,11 +192,12 @@ export type Database = {
           status: string
           supplier: string | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_cost: number
           available_g?: number
           code?: string
-          cost_per_g?: number | null
+          cost_per_g?: never
           created_at?: string
           created_by?: string
           filament_id: string
@@ -211,7 +215,7 @@ export type Database = {
           acquisition_cost?: number
           available_g?: number
           code?: string
-          cost_per_g?: number | null
+          cost_per_g?: never
           created_at?: string
           created_by?: string
           filament_id?: string
@@ -265,6 +269,7 @@ export type Database = {
           notes: string | null
           organization_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -309,6 +314,7 @@ export type Database = {
           type_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           brand_id?: string | null
@@ -392,6 +398,7 @@ export type Database = {
           reference: string | null
           spool_id: string
         }
+        ComputedFields: never
         Insert: {
           balance_after_g: number
           balance_before_g: number
@@ -472,6 +479,7 @@ export type Database = {
           role: Database["public"]["Enums"]["org_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -527,6 +535,7 @@ export type Database = {
           updated_at: string
           weight_unit: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           cnpj?: string | null
@@ -591,6 +600,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -624,6 +634,7 @@ export type Database = {
           rated_power_w: number | null
           residual_value: number | null
         }
+        ComputedFields: never
         Insert: {
           acquisition_value?: number | null
           avg_kwh_per_hour?: number | null
@@ -697,6 +708,7 @@ export type Database = {
           performed_on: string
           printer_id: string
         }
+        ComputedFields: never
         Insert: {
           cost?: number
           created_at?: string
@@ -766,6 +778,7 @@ export type Database = {
           printer_id: string
           production_run_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -831,6 +844,7 @@ export type Database = {
           status: Database["public"]["Enums"]["printer_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acquired_on?: string | null
           brand: string
@@ -881,6 +895,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -909,6 +924,7 @@ export type Database = {
           spools_total: number | null
           stock_value: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "filaments_organization_id_fkey"
@@ -928,6 +944,7 @@ export type Database = {
           printer_id: string | null
           total_hours: number | null
         }
+        ComputedFields: never
         Insert: {
           last_maintenance_on?: never
           maintenance_cost?: never
@@ -1012,6 +1029,10 @@ export type Database = {
           _supplier?: string
           _unit_price: number
         }
+        Returns: string
+      }
+      save_printer: {
+        Args: { _cost?: Json; _data: Json; _id: string; _org: string }
         Returns: string
       }
       shares_org: { Args: { _user: string }; Returns: boolean }
