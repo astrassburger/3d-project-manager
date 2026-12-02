@@ -36,3 +36,7 @@ use the editor.
 - Module list/nav is defined once in `src/config/navigation.ts`.
 - Regional formatting (BRL, DD/MM/AAAA, 24h, America/Sao_Paulo, g/kg) goes through `src/lib/format.ts`.
 - Org logos are in the private `org-logos` bucket at `{orgId}/...`, shown via signed URLs (public buckets are blocked in this workspace).
+
+- Inventory writes use transactional RPCs that lock spools; UI never writes balances, and corrections append inverse movements to preserve traceability.
+- Printer costs are append-only versions; operational hours equal immutable initial hours plus signed logs, serialized per printer to prevent concurrent negative totals.
+- Stage-two screens use organization-keyed Query reads through services, URL filters, shared record forms, and private item-images signed URLs to preserve existing workspace boundaries.

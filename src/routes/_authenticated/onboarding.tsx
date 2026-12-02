@@ -10,7 +10,7 @@ import { friendlyError } from "@/services/errors";
 import { slugify } from "@/lib/slug";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
-  head: () => ({ meta: [{ title: "Criar empresa — 3D Manager" }, { name: "description", content: "Cadastre sua empresa no 3D Manager." }, { property: "og:title", content: "Criar empresa — 3D Manager" }, { property: "og:description", content: "Cadastre sua empresa no 3D Manager." }] }),
+  head: () => ({ meta: [{ title: "Criar empresa — 3D Manager" }, { name: "description", content: "Cadastre sua empresa no 3D Manager." }, { property: "og:title", content: "Criar empresa — 3D Manager" }, { property: "og:description", content: "Cadastre sua empresa no 3D Manager." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   beforeLoad: async ({ context }) => {
     const m = await listMyMemberships(context.user.id);
     if (m.length > 0) throw redirect({ to: "/dashboard" });

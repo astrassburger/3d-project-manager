@@ -12,7 +12,7 @@ export const printerStatusLabels = { available: "Disponível", operating: "Em op
 export const maintenanceLabels = { preventive: "Preventiva", corrective: "Corretiva", part_replacement: "Substituição de componentes", cleaning: "Limpeza", calibration: "Calibração", other: "Outro" };
 
 async function read<T extends keyof Database["public"]["Tables"]>(table: T, org: string) {
-  const { data, error } = await supabase.from(table).select("*").eq("organization_id", org);
+  const { data, error } = await supabase.from(table).select("*").filter("organization_id", "eq", org);
   if (error) throw error;
   return data as unknown as Tables<T>[];
 }
@@ -24,7 +24,7 @@ export async function filamentData(org: string) {
   if(stock.error) throw stock.error;
   if(profiles.error) throw profiles.error;
   const paths=filaments.flatMap(f=>f.image_path ? [f.image_path] : []);
-  return { filaments, spools, purchases, movements: movements.sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at)), types, brands, colors, stock:stock.data, profiles:profiles.data, images: await imageUrls(paths) };
+  return { filaments, spools, purchases, movements: movements.sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at)||b.created_at.localeCompare(a.created_at)), types, brands, colors, stock:stock.data, profiles:profiles.data, images: await imageUrls(paths) };
 }
 export const filamentsQuery = (org: string) => queryOptions({queryKey:["filaments",org],queryFn:()=>filamentData(org)});
 export async function printerData(org: string) {
@@ -43,8 +43,10 @@ export async function saveFilament(org:string,id:string|null,patch:Omit<TablesIn
 export async function setFilamentActive(org:string,id:string,active:boolean){
   const {error}=await supabase.from("filaments").update({active}).eq("id",id).eq("organization_id",org);if(error)throw error;
 }
-export async function saveLookup<T extends LookupTable>(table:T,record:TablesInsert<T>){
-  const {error}=await supabase.from(table).insert(record);if(error)throw error;
+export async function saveLookup(table:LookupTable,record:TablesInsert<"filament_colors">){
+  const base={organization_id:record.organization_id,name:record.name};
+  const res=table==="filament_colors"?await supabase.from("filament_colors").insert(record):table==="filament_types"?await supabase.from("filament_types").insert(base):await supabase.from("filament_brands").insert(base);
+  if(res.error)throw res.error;
 }
 export async function createSpool(args:Database["public"]["Functions"]["create_spool"]["Args"]){const {error}=await supabase.rpc("create_spool",args);if(error)throw error;}
 export async function purchase(args:Database["public"]["Functions"]["register_purchase"]["Args"]){const {error}=await supabase.rpc("register_purchase",args);if(error)throw error;}

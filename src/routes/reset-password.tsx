@@ -9,7 +9,7 @@ import { LoadingButton } from "@/components/common/LoadingButton";
 import { friendlyError } from "@/services/errors";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Redefinir senha — 3D Manager" }, { name: "description", content: "Defina uma nova senha no 3D Manager." }, { property: "og:title", content: "Redefinir senha — 3D Manager" }, { property: "og:description", content: "Defina uma nova senha." }] }),
+  head: () => ({ meta: [{ title: "Redefinir senha — 3D Manager" }, { name: "description", content: "Defina uma nova senha no 3D Manager." }, { property: "og:title", content: "Redefinir senha — 3D Manager" }, { property: "og:description", content: "Defina uma nova senha." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: ResetPassword,
 });
 

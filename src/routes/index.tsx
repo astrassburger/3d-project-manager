@@ -10,6 +10,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Controle filamentos, impressoras, produção, precificação e vendas da sua operação de impressão 3D." },
       { property: "og:title", content: "3D Manager — Gestão para impressão 3D" },
       { property: "og:description", content: "Filamentos, impressoras, produção, precificação e vendas em um só lugar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,

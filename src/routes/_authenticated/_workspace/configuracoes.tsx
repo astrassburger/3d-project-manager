@@ -19,7 +19,7 @@ import { canManageOrg, ROLE_LABELS, type OrganizationSettings } from "@/types/or
 const settingsQuery = (orgId: string) => queryOptions({ queryKey: ["org-settings", orgId], queryFn: () => getOrganizationSettings(orgId) });
 
 export const Route = createFileRoute("/_authenticated/_workspace/configuracoes")({
-  head: () => ({ meta: [{ title: "Configurações — 3D Manager" }, { name: "description", content: "Dados da empresa, preferências e parâmetros operacionais." }, { property: "og:title", content: "Configurações — 3D Manager" }, { property: "og:description", content: "Dados da empresa, preferências e parâmetros." }] }),
+  head: () => ({ meta: [{ title: "Configurações — 3D Manager" }, { name: "description", content: "Dados da empresa, preferências e parâmetros operacionais." }, { property: "og:title", content: "Configurações — 3D Manager" }, { property: "og:description", content: "Dados da empresa, preferências e parâmetros." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery(context.workspace.active.organization.id)),
   component: SettingsPage,
 });

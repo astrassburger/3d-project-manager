@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/_workspace/dashboard")({
       { name: "description", content: "Visão geral da operação de impressão 3D." },
       { property: "og:title", content: "Dashboard — 3D Manager" },
       { property: "og:description", content: "Visão geral da operação de impressão 3D." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,

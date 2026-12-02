@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_authenticated/_workspace/financeiro")({
       { name: "description", content: "Módulo Financeiro do 3D Manager, gestão para negócios de impressão 3D." },
       { property: "og:title", content: "Financeiro — 3D Manager" },
       { property: "og:description", content: "Módulo Financeiro do 3D Manager." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => <ModulePlaceholder module={getModule("/financeiro")} />,

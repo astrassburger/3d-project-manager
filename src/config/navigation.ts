@@ -52,7 +52,7 @@ export const MODULES: AppModule[] = [
     description: "Materiais, fabricantes, cores, rolos, compras e movimentações de estoque.",
     roadmap: ["Cadastro de materiais e fabricantes", "Controle de rolos e cores", "Compras e movimentações de estoque", "Alertas de estoque baixo"],
     emptyMessage: "Cadastre seus filamentos para acompanhar o estoque.",
-    available: false,
+    available: true,
   },
   {
     path: "/impressoras",
@@ -61,7 +61,7 @@ export const MODULES: AppModule[] = [
     description: "Equipamentos, aquisição, depreciação, manutenção e consumo energético.",
     roadmap: ["Cadastro de modelos e fabricantes", "Aquisição e depreciação", "Histórico de manutenção", "Consumo energético (kWh)"],
     emptyMessage: "Cadastre sua primeira impressora.",
-    available: false,
+    available: true,
   },
   {
     path: "/produtos",

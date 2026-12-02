@@ -11,7 +11,7 @@ import { LoadingButton } from "@/components/common/LoadingButton";
 import { friendlyError } from "@/services/errors";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Entrar — 3D Manager" }, { name: "description", content: "Acesse o 3D Manager, gestão para negócios de impressão 3D." }, { property: "og:title", content: "Entrar — 3D Manager" }, { property: "og:description", content: "Acesse o 3D Manager." }] }),
+  head: () => ({ meta: [{ title: "Entrar — 3D Manager" }, { name: "description", content: "Acesse o 3D Manager, gestão para negócios de impressão 3D." }, { property: "og:title", content: "Entrar — 3D Manager" }, { property: "og:description", content: "Acesse o 3D Manager." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AuthPage,
 });
 
