@@ -887,6 +887,624 @@ export type Database = {
           },
         ]
       }
+      product_categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          name: string
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          organization_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_categories_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_components: {
+        Row: {
+          created_at: string
+          description: string | null
+          est_weight_g: number | null
+          id: string
+          name: string
+          notes: string | null
+          organization_id: string
+          position: number
+          print_minutes: number | null
+          printer_id: string | null
+          printer_snapshot: Json | null
+          quantity: number
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          est_weight_g?: number | null
+          id?: string
+          name: string
+          notes?: string | null
+          organization_id: string
+          position?: number
+          print_minutes?: number | null
+          printer_id?: string | null
+          printer_snapshot?: Json | null
+          quantity?: number
+          version_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          est_weight_g?: number | null
+          id?: string
+          name?: string
+          notes?: string | null
+          organization_id?: string
+          position?: number
+          print_minutes?: number | null
+          printer_id?: string | null
+          printer_snapshot?: Json | null
+          quantity?: number
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_components_organization_id_printer_id_fkey"
+            columns: ["organization_id", "printer_id"]
+            isOneToOne: false
+            referencedRelation: "printer_overview"
+            referencedColumns: ["organization_id", "printer_id"]
+          },
+          {
+            foreignKeyName: "product_components_organization_id_printer_id_fkey"
+            columns: ["organization_id", "printer_id"]
+            isOneToOne: false
+            referencedRelation: "printers"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_components_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_version_summary"
+            referencedColumns: ["organization_id", "version_id"]
+          },
+          {
+            foreignKeyName: "product_components_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_versions"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      product_extra_costs: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          kind: Database["public"]["Enums"]["extra_cost_kind"]
+          labor_minutes: number | null
+          notes: string | null
+          organization_id: string
+          quantity: number
+          unit: string | null
+          unit_cost: number | null
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          kind: Database["public"]["Enums"]["extra_cost_kind"]
+          labor_minutes?: number | null
+          notes?: string | null
+          organization_id: string
+          quantity?: number
+          unit?: string | null
+          unit_cost?: number | null
+          version_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["extra_cost_kind"]
+          labor_minutes?: number | null
+          notes?: string | null
+          organization_id?: string
+          quantity?: number
+          unit?: string | null
+          unit_cost?: number | null
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_extra_costs_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_version_summary"
+            referencedColumns: ["organization_id", "version_id"]
+          },
+          {
+            foreignKeyName: "product_extra_costs_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_versions"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      product_files: {
+        Row: {
+          component_id: string | null
+          created_at: string
+          description: string | null
+          file_name: string
+          format: string
+          id: string
+          is_gallery: boolean
+          organization_id: string
+          product_id: string
+          removed_at: string | null
+          removed_by: string | null
+          size_bytes: number
+          storage_path: string
+          uploaded_by: string
+          version_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          component_id?: string | null
+          created_at?: string
+          description?: string | null
+          file_name: string
+          format: string
+          id?: string
+          is_gallery?: boolean
+          organization_id: string
+          product_id: string
+          removed_at?: string | null
+          removed_by?: string | null
+          size_bytes: number
+          storage_path: string
+          uploaded_by?: string
+          version_id?: string | null
+        }
+        Update: {
+          component_id?: string | null
+          created_at?: string
+          description?: string | null
+          file_name?: string
+          format?: string
+          id?: string
+          is_gallery?: boolean
+          organization_id?: string
+          product_id?: string
+          removed_at?: string | null
+          removed_by?: string | null
+          size_bytes?: number
+          storage_path?: string
+          uploaded_by?: string
+          version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_files_organization_id_component_id_fkey"
+            columns: ["organization_id", "component_id"]
+            isOneToOne: false
+            referencedRelation: "product_components"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_files_organization_id_product_id_fkey"
+            columns: ["organization_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_files_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_version_summary"
+            referencedColumns: ["organization_id", "version_id"]
+          },
+          {
+            foreignKeyName: "product_files_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_versions"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      product_history: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          organization_id: string
+          product_id: string
+          version_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          organization_id: string
+          product_id: string
+          version_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          organization_id?: string
+          product_id?: string
+          version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_history_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_materials: {
+        Row: {
+          color_id: string | null
+          component_id: string | null
+          created_at: string
+          filament_id: string
+          id: string
+          notes: string | null
+          organization_id: string
+          pieces: number | null
+          quantity_g: number
+          snapshot: NonNullable<Json>
+          spool_id: string | null
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color_id?: string | null
+          component_id?: string | null
+          created_at?: string
+          filament_id: string
+          id?: string
+          notes?: string | null
+          organization_id: string
+          pieces?: number | null
+          quantity_g: number
+          snapshot?: NonNullable<Json>
+          spool_id?: string | null
+          version_id: string
+        }
+        Update: {
+          color_id?: string | null
+          component_id?: string | null
+          created_at?: string
+          filament_id?: string
+          id?: string
+          notes?: string | null
+          organization_id?: string
+          pieces?: number | null
+          quantity_g?: number
+          snapshot?: NonNullable<Json>
+          spool_id?: string | null
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_materials_organization_id_color_id_fkey"
+            columns: ["organization_id", "color_id"]
+            isOneToOne: false
+            referencedRelation: "filament_colors"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_materials_organization_id_filament_id_fkey"
+            columns: ["organization_id", "filament_id"]
+            isOneToOne: false
+            referencedRelation: "filament_stock"
+            referencedColumns: ["organization_id", "filament_id"]
+          },
+          {
+            foreignKeyName: "product_materials_organization_id_filament_id_fkey"
+            columns: ["organization_id", "filament_id"]
+            isOneToOne: false
+            referencedRelation: "filaments"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_materials_organization_id_spool_id_fkey"
+            columns: ["organization_id", "spool_id"]
+            isOneToOne: false
+            referencedRelation: "filament_spools"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_materials_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_version_summary"
+            referencedColumns: ["organization_id", "version_id"]
+          },
+          {
+            foreignKeyName: "product_materials_organization_id_version_id_fkey"
+            columns: ["organization_id", "version_id"]
+            isOneToOne: false
+            referencedRelation: "product_versions"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_materials_version_id_component_id_fkey"
+            columns: ["version_id", "component_id"]
+            isOneToOne: false
+            referencedRelation: "product_components"
+            referencedColumns: ["version_id", "id"]
+          },
+        ]
+      }
+      product_versions: {
+        Row: {
+          activated_at: string | null
+          bed_temp_c: number | null
+          change_description: string | null
+          created_at: string
+          created_by: string
+          depth_mm: number | null
+          est_weight_g: number | null
+          height_mm: number | null
+          id: string
+          infill_pattern: string | null
+          infill_pct: number | null
+          layer_height_mm: number | null
+          name: string
+          notes: string | null
+          nozzle_temp_c: number | null
+          organization_id: string
+          orientation: string | null
+          parts_count: number | null
+          print_minutes: number | null
+          print_notes: string | null
+          print_profile: string | null
+          print_speed_mm_s: number | null
+          printer_id: string | null
+          printer_snapshot: Json | null
+          product_id: string
+          slicer: string | null
+          source_version_id: string | null
+          status: Database["public"]["Enums"]["version_status"]
+          support_type: string | null
+          supports_required: boolean | null
+          tech_description: string | null
+          tech_notes: string | null
+          updated_at: string
+          version_number: string
+          walls: number | null
+          width_mm: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string | null
+          bed_temp_c?: number | null
+          change_description?: string | null
+          created_at?: string
+          created_by?: string
+          depth_mm?: number | null
+          est_weight_g?: number | null
+          height_mm?: number | null
+          id?: string
+          infill_pattern?: string | null
+          infill_pct?: number | null
+          layer_height_mm?: number | null
+          name: string
+          notes?: string | null
+          nozzle_temp_c?: number | null
+          organization_id: string
+          orientation?: string | null
+          parts_count?: number | null
+          print_minutes?: number | null
+          print_notes?: string | null
+          print_profile?: string | null
+          print_speed_mm_s?: number | null
+          printer_id?: string | null
+          printer_snapshot?: Json | null
+          product_id: string
+          slicer?: string | null
+          source_version_id?: string | null
+          status?: Database["public"]["Enums"]["version_status"]
+          support_type?: string | null
+          supports_required?: boolean | null
+          tech_description?: string | null
+          tech_notes?: string | null
+          updated_at?: string
+          version_number: string
+          walls?: number | null
+          width_mm?: number | null
+        }
+        Update: {
+          activated_at?: string | null
+          bed_temp_c?: number | null
+          change_description?: string | null
+          created_at?: string
+          created_by?: string
+          depth_mm?: number | null
+          est_weight_g?: number | null
+          height_mm?: number | null
+          id?: string
+          infill_pattern?: string | null
+          infill_pct?: number | null
+          layer_height_mm?: number | null
+          name?: string
+          notes?: string | null
+          nozzle_temp_c?: number | null
+          organization_id?: string
+          orientation?: string | null
+          parts_count?: number | null
+          print_minutes?: number | null
+          print_notes?: string | null
+          print_profile?: string | null
+          print_speed_mm_s?: number | null
+          printer_id?: string | null
+          printer_snapshot?: Json | null
+          product_id?: string
+          slicer?: string | null
+          source_version_id?: string | null
+          status?: Database["public"]["Enums"]["version_status"]
+          support_type?: string | null
+          supports_required?: boolean | null
+          tech_description?: string | null
+          tech_notes?: string | null
+          updated_at?: string
+          version_number?: string
+          walls?: number | null
+          width_mm?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_versions_organization_id_printer_id_fkey"
+            columns: ["organization_id", "printer_id"]
+            isOneToOne: false
+            referencedRelation: "printer_overview"
+            referencedColumns: ["organization_id", "printer_id"]
+          },
+          {
+            foreignKeyName: "product_versions_organization_id_printer_id_fkey"
+            columns: ["organization_id", "printer_id"]
+            isOneToOne: false
+            referencedRelation: "printers"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_versions_organization_id_product_id_fkey"
+            columns: ["organization_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "product_versions_source_version_id_fkey"
+            columns: ["source_version_id"]
+            isOneToOne: false
+            referencedRelation: "product_version_summary"
+            referencedColumns: ["version_id"]
+          },
+          {
+            foreignKeyName: "product_versions_source_version_id_fkey"
+            columns: ["source_version_id"]
+            isOneToOne: false
+            referencedRelation: "product_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          created_by: string
+          depth_mm: number | null
+          description: string | null
+          est_weight_g: number | null
+          height_mm: number | null
+          id: string
+          image_path: string | null
+          name: string
+          organization_id: string
+          sku: string
+          status: Database["public"]["Enums"]["product_status"]
+          updated_at: string
+          updated_by: string
+          width_mm: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          created_by?: string
+          depth_mm?: number | null
+          description?: string | null
+          est_weight_g?: number | null
+          height_mm?: number | null
+          id?: string
+          image_path?: string | null
+          name: string
+          organization_id: string
+          sku: string
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+          updated_by?: string
+          width_mm?: number | null
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          created_by?: string
+          depth_mm?: number | null
+          description?: string | null
+          est_weight_g?: number | null
+          height_mm?: number | null
+          id?: string
+          image_path?: string | null
+          name?: string
+          organization_id?: string
+          sku?: string
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+          updated_by?: string
+          width_mm?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_organization_id_category_id_fkey"
+            columns: ["organization_id", "category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "products_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -971,8 +1589,54 @@ export type Database = {
           },
         ]
       }
+      product_version_summary: {
+        Row: {
+          components_count: number | null
+          components_minutes: number | null
+          components_weight_g: number | null
+          materials_g: number | null
+          organization_id: string | null
+          pieces_total: number | null
+          product_id: string | null
+          version_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          components_count?: never
+          components_minutes?: never
+          components_weight_g?: never
+          materials_g?: never
+          organization_id?: string | null
+          pieces_total?: never
+          product_id?: string | null
+          version_id?: string | null
+        }
+        Update: {
+          components_count?: never
+          components_minutes?: never
+          components_weight_g?: never
+          materials_g?: never
+          organization_id?: string | null
+          pieces_total?: never
+          product_id?: string | null
+          version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_versions_organization_id_product_id_fkey"
+            columns: ["organization_id", "product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
     }
     Functions: {
+      activate_product_version: {
+        Args: { _version: string }
+        Returns: undefined
+      }
       correct_movement: {
         Args: { _movement: string; _reason: string }
         Returns: string
@@ -992,6 +1656,20 @@ export type Database = {
           _purchase?: string
           _purchase_date: string
           _supplier?: string
+        }
+        Returns: string
+      }
+      duplicate_product: {
+        Args: { _name: string; _product: string; _sku: string }
+        Returns: string
+      }
+      duplicate_product_version: {
+        Args: {
+          _changes?: string
+          _name: string
+          _number: string
+          _source: string
+          _target_product?: string
         }
         Returns: string
       }
@@ -1038,6 +1716,12 @@ export type Database = {
       shares_org: { Args: { _user: string }; Returns: boolean }
     }
     Enums: {
+      extra_cost_kind:
+        | "component"
+        | "finishing"
+        | "labor"
+        | "packaging"
+        | "other"
       maintenance_kind:
         | "preventive"
         | "corrective"
@@ -1053,6 +1737,8 @@ export type Database = {
         | "adjust_out"
       org_role: "owner" | "admin" | "member"
       printer_status: "available" | "operating" | "maintenance" | "inactive"
+      product_status: "active" | "inactive" | "archived"
+      version_status: "draft" | "active" | "obsolete"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1180,6 +1866,13 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      extra_cost_kind: [
+        "component",
+        "finishing",
+        "labor",
+        "packaging",
+        "other",
+      ],
       maintenance_kind: [
         "preventive",
         "corrective",
@@ -1197,6 +1890,8 @@ export const Constants = {
       ],
       org_role: ["owner", "admin", "member"],
       printer_status: ["available", "operating", "maintenance", "inactive"],
+      product_status: ["active", "inactive", "archived"],
+      version_status: ["draft", "active", "obsolete"],
     },
   },
 } as const
