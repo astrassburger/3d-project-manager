@@ -70,7 +70,7 @@ export const MODULES: AppModule[] = [
     description: "Produtos, imagens, arquivos STL/3MF, versões e fichas técnicas.",
     roadmap: ["Catálogo de produtos", "Arquivos STL/3MF e versões", "Fichas técnicas", "Materiais utilizados"],
     emptyMessage: "Nenhum produto cadastrado.",
-    available: false,
+    available: true,
   },
   {
     path: "/precificacao",
